@@ -7,7 +7,7 @@
   <meta name="description" content="Повний аутсорсинг та консультації для ФОП. Фіксована вартість без прихованих платежів. 32 роки досвіду.">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="prototype/tokens.css?v=f70086b0">
-  <link rel="stylesheet" href="assets/css/site.css?v=c18284ea">
+  <link rel="stylesheet" href="assets/css/site.css?v=2337e6a3">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Перейти до основного змісту</a>
@@ -18,9 +18,9 @@
 
       <nav class="nav" id="nav" aria-label="Головне меню" data-i18n-aria="navLabel">
         <ul class="nav__list">
-          <li><a href="services.html" data-i18n="navServices">Послуги</a></li>
-          <li><a href="services.html#prices" data-i18n="navPrices">Ціни</a></li>
-          <li><a href="services.html#steps" data-i18n="navSteps">Як я працюю</a></li>
+          <li><a href="#services" data-i18n="navServices">Послуги</a></li>
+          <li><a href="#prices" data-i18n="navPrices">Ціни</a></li>
+          <li><a href="#steps" data-i18n="navSteps">Як я працюю</a></li>
           <li><a href="#about" data-i18n="navAbout">Про мене</a></li>
           <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
           <li><a href="#contacts" data-i18n="navContacts">Контакти</a></li>
@@ -53,8 +53,7 @@
         <p class="hero__lead" data-i18n="heroLead">Повний аутсорсинг та консультації для малого бізнесу. Фіксована вартість без прихованих платежів та переплат.</p>
         <div class="hero__actions">
           <button class="btn" type="button" data-open-request data-i18n="ctaPrimary">Делегувати бухгалтерію</button>
-          <!-- [ЗАПОВНИТИ] Посилання на чат Telegram, наприклад https://t.me/імʼя_користувача -->
-          <a class="btn btn--outline" href="https://t.me/" target="_blank" rel="noopener">
+          <a class="btn btn--outline" data-contact="telegram" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM8.7 14l9.6-6.1c.5-.3.9-.1.5.2l-8.1 7.4-.3 3.4z"/></svg>
             <span data-i18n="ctaTelegram">Написати в Telegram</span>
           </a>
@@ -76,19 +75,387 @@
       </div>
     </section>
 
-    <!-- ===== Розділи меню: поки заглушки ===== -->
-    <section class="stub" id="about"><div class="container"><h2 data-i18n="navAbout">Про мене</h2><p data-i18n="stub">Розділ готується.</p></div></section>
-    <section class="stub" id="faq"><div class="container"><h2 data-i18n="navFaq">FAQ</h2><p data-i18n="stub">Розділ готується.</p></div></section>
-    <section class="stub" id="contacts"><div class="container"><h2 data-i18n="navContacts">Контакти</h2><p data-i18n="stub">Розділ готується.</p></div></section>
+    <!-- ===== Послуги ===== -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="services-title" data-i18n="navServices">Послуги</h2>
+          <p class="section__lead" data-i18n="servicesLead">Облік веду я сама — та сама людина щомісяця, не call-центр.</p>
+        </div>
+
+        <ul class="services" role="list">
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span>
+              <h3 class="service-card__title" data-i18n="s1">Супровід ФОП 1, 2 і 3 групи</h3>
+              <p class="service-card__text" data-i18n="s1t">Щомісячний облік, декларації та нагадування про податки.</p>
+              <button class="text-link" type="button" data-open-request data-service="s1"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="s1">Супровід ФОП 1, 2 і 3 групи</span></span></button>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span>
+              <h3 class="service-card__title" data-i18n="s2">Здача звітності</h3>
+              <p class="service-card__text" data-i18n="s2t">Декларації та звіти вчасно — через Електронний кабінет із КЕП.</p>
+              <button class="text-link" type="button" data-open-request data-service="s2"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="s2">Здача звітності</span></span></button>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/></svg></span>
+              <h3 class="service-card__title" data-i18n="s3">Реєстрація або закриття ФОП</h3>
+              <p class="service-card__text" data-i18n="s3t">Підберу групу і КВЕДи, підготую документи, проведу закриття.</p>
+              <button class="text-link" type="button" data-open-request data-service="s3"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="s3">Реєстрація або закриття ФОП</span></span></button>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 10h6M9 13.5h4"/></svg></span>
+              <h3 class="service-card__title" data-i18n="s4">Консультації</h3>
+              <p class="service-card__text" data-i18n="s4t">Розберу вашу ситуацію і поясню людською, зрозумілою мовою.</p>
+              <button class="text-link" type="button" data-open-request data-service="s4"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="s4">Консультації</span></span></button>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 15.3c1.4.8 2.5 2.4 3 4.7"/></svg></span>
+              <h3 class="service-card__title" data-i18n="s5">Кадровий облік і зарплата</h3>
+              <p class="service-card__text" data-i18n="s5t">Оформлення працівників, зарплата, ЄСВ і звіти за них.</p>
+              <button class="text-link" type="button" data-open-request data-service="s5"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="s5">Кадровий облік і зарплата</span></span></button>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/><path d="M12 8v4l3 2"/></svg></span>
+              <h3 class="service-card__title" data-i18n="s6">Відновлення обліку</h3>
+              <p class="service-card__text" data-i18n="s6t">Наведу лад у пропущених звітах і сплатах.</p>
+              <button class="text-link" type="button" data-open-request data-service="s6"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="s6">Відновлення обліку</span></span></button>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <h3 class="service-card__title" data-i18n="s7">Супровід під час податкових перевірок</h3>
+              <p class="service-card__text" data-i18n="s7t">Підготую документи й буду поруч на кожному етапі.</p>
+              <button class="text-link" type="button" data-open-request data-service="s7"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="s7">Супровід під час податкових перевірок</span></span></button>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+              <h3 class="service-card__title" data-i18n="s8">Підключення та супровід ПРРО</h3>
+              <p class="service-card__text" data-i18n="s8t">Підключу програмну касу і стежитиму за звітністю по ній.</p>
+              <button class="text-link" type="button" data-open-request data-service="s8"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="s8">Підключення та супровід ПРРО</span></span></button>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Ціни ===== -->
+    <section class="section section--strip" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="prices-title" data-i18n="navPrices">Ціни</h2>
+          <p class="section__lead" data-i18n="pricesLead">Фіксована вартість без прихованих платежів та переплат.</p>
+        </div>
+
+        <ul class="prices" role="list">
+          <li class="price-row">
+            <span class="price-row__name" data-i18n="p1">Супровід ФОП 1 групи</span>
+            <span class="price-row__price"><span data-i18n="from">від</span> 1000 <span class="price-row__unit" data-i18n="uahMonth">грн/міс</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="p1"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="p1">Супровід ФОП 1 групи</span></span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name" data-i18n="p2">Супровід ФОП 2 групи</span>
+            <span class="price-row__price"><span data-i18n="from">від</span> 1500 <span class="price-row__unit" data-i18n="uahMonth">грн/міс</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="p2"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="p2">Супровід ФОП 2 групи</span></span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name" data-i18n="p3">Супровід ФОП 3 групи</span>
+            <span class="price-row__price"><span data-i18n="from">від</span> 2000 <span class="price-row__unit" data-i18n="uahMonth">грн/міс</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="p3"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="p3">Супровід ФОП 3 групи</span></span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name" data-i18n="p4">Кадровий облік і зарплата</span>
+            <span class="price-row__price"><span data-i18n="from">від</span> 1000 <span class="price-row__unit" data-i18n="uahMonthEmployee">грн/міс за кожного працівника</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="p4"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="p4">Кадровий облік і зарплата</span></span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name" data-i18n="p5">ПРРО</span>
+            <span class="price-row__price"><span data-i18n="from">від</span> 500 <span class="price-row__unit" data-i18n="uah">грн</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="p5"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="p5">ПРРО</span></span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name" data-i18n="p6">Консультація</span>
+            <span class="price-row__price"><span data-i18n="from">від</span> 1500 <span class="price-row__unit" data-i18n="uah">грн</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="p6"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="p6">Консультація</span></span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name" data-i18n="p7">Окремий звіт або декларація без супроводу</span>
+            <span class="price-row__price"><span data-i18n="from">від</span> 2000 <span class="price-row__unit" data-i18n="uah">грн</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="p7"><span data-i18n="request">Залишити заявку</span><span class="vh">: <span data-i18n="p7">Окремий звіт або декларація без супроводу</span></span></button>
+          </li>
+        </ul>
+        <p class="prices-note" data-i18n="pricesNote">Точна вартість залежить від вашої ситуації. Напишіть мені, і я назву її після короткої розмови.</p>
+      </div>
+    </section>
+
+    <!-- ===== Як я працюю ===== -->
+    <section class="section" id="steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="steps-title" data-i18n="navSteps">Як я працюю</h2>
+        </div>
+        <ol class="steps">
+          <li class="step"><h3 class="step__title" data-i18n="st1">Напишіть мені</h3><p class="step__text" data-i18n="st1t">У будь-який зручний месенджер або через форму на сайті.</p></li>
+          <li class="step"><h3 class="step__title" data-i18n="st2">Знайомство</h3><p class="step__text" data-i18n="st2t">Я розбираюся у вашій ситуації та пропоную формат роботи й вартість.</p></li>
+          <li class="step"><h3 class="step__title" data-i18n="st3">Договір</h3><p class="step__text" data-i18n="st3t">Укладаємо договір, ви надаєте доступ до електронного кабінету.</p></li>
+          <li class="step"><h3 class="step__title" data-i18n="st4">Працюю я, а ви — бізнесом</h3><p class="step__text" data-i18n="st4t">Я веду облік, подаю звіти й нагадую про податки.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Про мене ===== -->
+    <section class="section section--strip" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <!-- [ЗАПОВНИТИ] Особисте фото Тетяни. Коли буде, замінити вміст блоку на
+             <img src="assets/img/tetiana.webp" width="…" height="…" alt="Тетяна, головний бухгалтер"> -->
+        <div class="about__photo" role="img" aria-label="Тетяна, головний бухгалтер" data-i18n-aria="aboutPhoto">
+          <span class="about__mono" aria-hidden="true">Т</span>
+        </div>
+
+        <div class="about__body">
+          <h2 class="section__title" id="about-title" data-i18n="navAbout">Про мене</h2>
+          <p class="about__lead" data-i18n="aboutLead">Я — Тетяна, головний бухгалтер. Практикую з 1994 року. Працюю як зареєстрований ФОП, тож співпраця оформлюється офіційно, за договором. Ваш облік веду я сама — та сама людина щомісяця, не call-центр.</p>
+
+          <div class="about__more" id="about-more" hidden>
+            <p data-i18n="aboutFull1">Веду облік ФОП усіх груп: на єдиному податку і на загальній системі, з ПДВ і без, з найманими працівниками і без них. Мої напрями — ресторани, кафе, бари, медицина, торгівля, інтернет-магазини і beauty.</p>
+            <p data-i18n="aboutFull2">Ваш облік веду я сама — та сама людина щомісяця, не call-центр. Когось іще залучаю лише з вашої згоди, і за його роботу відповідаю я.</p>
+            <p data-i18n="aboutFull3">Офісу немає, працюю онлайн. Документи приходять через Telegram, e-mail чи хмарну папку; звітність подаю через Електронний кабінет ДПС і підписую кваліфікованим ЕП. Тому працюю з клієнтами з усієї України і з ФОП, які виїхали за кордон.</p>
+            <p data-i18n="aboutFull4">Працюю в програмах і сервісах, якими користуються мої клієнти: Medoc, BAS, Checkbox. Якщо ви саме обираєте систему, допоможу підключити й налаштувати облік під ваш бізнес.</p>
+            <p data-i18n="aboutFull5">Ваш КЕП, Електронний кабінет, банк і облікова програма лишаються вашими. Доступи даєте ви — лише ті, що потрібні для роботи, — і змінюєте їх будь-коли. Якщо ми завершимо співпрацю, новому бухгалтерові передаю справи так, щоб він бачив, що подано і що сплачено.</p>
+            <p data-i18n="aboutFull6">Декларацію чи звіт готую протягом 3–5 робочих днів після отримання документів; термінові — швидше за домовленістю. Про зміни в законодавстві, які стосуються вашого бізнесу, кажу вам сама.</p>
+          </div>
+
+          <button class="text-link about__toggle" type="button" id="about-toggle" aria-expanded="false" aria-controls="about-more">
+            <span data-i18n="more">Детальніше</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <ul class="principles" role="list">
+            <li class="principle">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></span>
+              <h3 class="principle__title" data-i18n="pr1">Онлайн по всій Україні</h3>
+              <p class="principle__text" data-i18n="pr1t">І з ФОП, які виїхали за кордон. Офісу немає, все дистанційно.</p>
+            </li>
+            <li class="principle">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span>
+              <h3 class="principle__title" data-i18n="pr2">Ваші доступи — тільки ваші</h3>
+              <p class="principle__text" data-i18n="pr2t">КЕП, Електронний кабінет, банк і програма лишаються вашими.</p>
+            </li>
+            <li class="principle">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <h3 class="principle__title" data-i18n="pr3">Звіт за 3–5 робочих днів</h3>
+              <p class="principle__text" data-i18n="pr3t">Після отримання документів. Термінові — швидше, за домовленістю.</p>
+            </li>
+            <li class="principle">
+              <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+              <h3 class="principle__title" data-i18n="pr4">Сама стежу за законодавством</h3>
+              <p class="principle__text" data-i18n="pr4t">Про зміни, що стосуються вашого бізнесу, повідомлю першою.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="faq-title" data-i18n="faqTitle">Часті питання</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item" name="faq" open>
+            <summary><span data-i18n="q1">А якщо я взагалі нічого не розумію в бухгалтерії, але хочу налагодити свої фінанси як підприємець?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p data-i18n="a1">Вам необов'язково мати базу знань з бухгалтерії. Я все поясню, підкажу і буду поруч, щоб допомогти вирішити фінансові питання. Напишіть мені в будь-який зручний месенджер: ми узгодимо деталі, і я підкажу, який формат роботи вам більше підійде.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span data-i18n="q2">А якщо бухгалтер допустить помилку?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p data-i18n="a2">Людський фактор ніхто не відміняв. Мій досвід допомагає мінімізувати ризики та шанс помилки. Але якщо раптом помилка станеться, я вас не покину і буду поруч, поки все не виправлю.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span data-i18n="q3">Ви поясните людською, зрозумілою мовою про звіти і податки?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p data-i18n="a3">Так. Я розумію, як підприємцю важливо знати, що відбувається з його фінансами. Тому я детально пояснюю та разом із вами узгоджую всі важливі фінансові питання, щоб ви чітко розуміли, як правильно вести свої фінанси.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span data-i18n="q4">Що робити у випадку змін у законодавстві?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p data-i18n="a4">Нічого. Я завжди тримаю руку на пульсі й стежу за всіма змінами. Якщо через них потрібно буде щось змінити у вашому процесі роботи, я обов'язково повідомлю вас і допоможу все коректно налаштувати.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span data-i18n="q5">Якщо я маю додаткові запитання, як я можу з вами зв'язатися?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p><span data-i18n="a5">Опишіть свою ситуацію і запитання в будь-якому зручному месенджері. Контакти ви знайдете в розділі</span> <a href="#contacts" data-i18n="a5link">«Контакти»</a>.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span data-i18n="q6">Що потрібно для початку роботи?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p data-i18n="a6">Ваше бажання. Усі інші деталі — документи, формат роботи, звітність — я буду отримувати від вас поступово, коли вони знадобляться. Заздалегідь нічого готувати не потрібно. Просто напишіть мені: ми поспілкуємося, я зрозумію ваш запит, ми підберемо зручний формат роботи, і далі я в усьому вас зорієнтую.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span data-i18n="q7">Скільки коштує бухгалтер для ФОП?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p data-i18n="a7">Ціна залежить від групи ФОП, наявності ПРРО та найманих працівників. Супровід ФОП 1 групи — від 1000 грн на місяць, 2 групи — від 1500 грн, 3 групи — від 2000 грн. За кожного найманого працівника — від 1000 грн на місяць, ПРРО — від 500 грн. Окремий звіт чи декларація без повного супроводу — від 2000 грн. Точну суму я назву, коли ви опишете свою ситуацію в месенджері.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span data-i18n="q8">Яку групу ФОП обрати?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p data-i18n="a8">Усе вирішують ваш вид діяльності, очікуваний дохід, клієнти (звичайні люди чи компанії) і те, чи будуть у вас працівники. Я розбираю вашу діяльність і підбираю групу, на якій ви законно платитимете найменше податків. Якщо ФОП у вас уже є, перевірю, чи підходить вам нинішня група.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span data-i18n="q9">Чи треба приїжджати до вас особисто?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p data-i18n="a9">Ні. Ми спілкуємося в месенджерах, а звіти я подаю через Електронний кабінет платника, тому працювати разом можна з будь-якого міста.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Контакти та заявка ===== -->
+    <section class="section section--strip" id="contacts" aria-labelledby="contacts-title">
+      <div class="container contacts">
+        <div class="contacts__info">
+          <h2 class="section__title" id="contacts-title" data-i18n="navContacts">Контакти</h2>
+          <p class="section__lead" data-i18n="contactsLead">Напишіть у зручний месенджер або залиште заявку — далі я все зорієнтую.</p>
+
+          <ul class="contact-links" role="list">
+            <li>
+              <a class="contact-link" data-contact="telegram" target="_blank" rel="noopener">
+                <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 4 3 11.2l6.2 2.1L11.4 20l3.3-4 5.1 3.9z"/><path d="m9.2 13.3 8.3-6.3"/></svg></span>
+                <span class="contact-link__text"><span class="contact-link__name">Telegram</span><span class="contact-link__hint" data-i18n="openChat">Відкрити чат</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-link" data-contact="viber" target="_blank" rel="noopener">
+                <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c5 0 8 2.6 8 7.3S17 17.6 12 17.6c-.7 0-1.4 0-2-.1L7 20.5v-3.7C5 15.6 4 13.3 4 10.3 4 5.6 7 3 12 3z"/><path d="M9.5 7.8c.4-.3.9-.3 1.1.1l.7 1.2c.2.4.1.8-.2 1l-.4.3c.4.9 1 1.5 1.9 1.9l.3-.4c.3-.3.7-.4 1-.2l1.2.7c.4.2.4.7.1 1.1-.5.6-1.2.9-1.9.6-2-.8-3.6-2.4-4.4-4.4-.2-.7 0-1.4.6-1.9z"/></svg></span>
+                <span class="contact-link__text"><span class="contact-link__name">Viber</span><span class="contact-link__hint" data-i18n="openChat">Відкрити чат</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-link" data-contact="whatsapp" target="_blank" rel="noopener">
+                <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9.3 8.3c.3-.3.8-.3 1 .1l.6 1.1c.2.4.1.7-.2 1l-.3.3c.4.8 1 1.4 1.8 1.8l.3-.3c.3-.3.6-.4 1-.2l1.1.6c.4.2.4.7.1 1-.5.5-1.1.8-1.8.5-1.8-.7-3.2-2.1-3.9-3.9-.2-.7 0-1.4.3-2z"/></svg></span>
+                <span class="contact-link__text"><span class="contact-link__name">WhatsApp</span><span class="contact-link__hint" data-i18n="openChat">Відкрити чат</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-link" data-contact="email">
+                <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                <span class="contact-link__text"><span class="contact-link__name">Email</span><span class="contact-link__hint" data-contact-label="email" data-i18n="writeEmail">Написати листа</span></span>
+              </a>
+            </li>
+          </ul>
+
+          <dl class="hours">
+            <div>
+              <dt data-i18n="hoursTitle">Графік</dt>
+              <dd data-i18n="hoursValue">Пн–Пт, 9:00–18:00</dd>
+            </div>
+            <div>
+              <dt data-i18n="replyTitle">Відповідь</dt>
+              <dd data-i18n="replyValue">Відповім протягом години в робочий час</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Вбудована форма: ті самі поля, що й у спливаючому вікні; id з префіксом c- -->
+        <div class="contacts__form request" data-request>
+          <h3 class="contacts__form-title" data-i18n="formTitle">Заявка на бухгалтерію</h3>
+          <form class="form" novalidate data-form>
+            <input type="hidden" name="service">
+            <p class="summary" role="alert" tabindex="-1" data-summary></p>
+
+            <div>
+              <label class="field__label" for="c-name"><span data-i18n="fName">Ім'я</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="c-name" name="name" type="text" autocomplete="name" aria-required="true" data-i18n-ph="fNamePh" placeholder="Як до вас звертатися">
+              <p class="error" id="c-name-error" hidden data-i18n="fNameErr">Напишіть, як до вас звертатися</p>
+            </div>
+
+            <div>
+              <label class="field__label" for="c-contact"><span data-i18n="fContact">Контакт: телефон або нікнейм у Telegram</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="c-contact" name="contact" type="text" autocomplete="tel" aria-required="true" placeholder="+380… або @nickname" data-i18n-ph="fContactPh">
+              <p class="error" id="c-contact-error" hidden data-i18n="fContactErr">Вкажіть телефон або нікнейм у Telegram, щоб я могла відповісти</p>
+            </div>
+
+            <fieldset class="chips">
+              <legend class="field__label" data-i18n="fChannel">Зручний спосіб зв'язку</legend>
+              <div class="chips__list">
+                <label class="chip"><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label>
+                <label class="chip"><input type="radio" name="channel" value="Viber"><span>Viber</span></label>
+                <label class="chip"><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
+                <label class="chip"><input type="radio" name="channel" value="Email"><span>Email</span></label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="field__label" for="c-group" data-i18n="fGroup">Група ФОП</label>
+              <select class="select" id="c-group" name="group">
+                <option value="" data-i18n="fGroupPh">Оберіть, якщо знаєте</option>
+                <option value="1" data-i18n="fGroup1">1 група</option>
+                <option value="2" data-i18n="fGroup2">2 група</option>
+                <option value="3" data-i18n="fGroup3">3 група</option>
+                <option value="none" data-i18n="fGroupNone">Ще не відкрив(-ла)</option>
+                <option value="llc" data-i18n="fGroupLlc">ТОВ</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field__label" for="c-comment" data-i18n="fComment">Коментар</label>
+              <textarea class="textarea" id="c-comment" name="comment" data-i18n-ph="fCommentPh" placeholder="Коротко про ваш бізнес і запитання"></textarea>
+            </div>
+
+            <div class="trap" aria-hidden="true">
+              <label for="c-website">Не заповнюйте це поле</label>
+              <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="consent">
+              <label for="c-consent">
+                <input id="c-consent" name="consent" type="checkbox" aria-required="true">
+                <span><span data-i18n="fConsent">Погоджуюся на обробку персональних даних</span> <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <button class="text-link consent__doc" type="button" data-open-doc="privacy" data-i18n="docPrivacy">Політика конфіденційності</button>
+              <p class="error" id="c-consent-error" hidden data-i18n="fConsentErr">Без згоди я не можу прийняти заявку</p>
+            </div>
+
+            <p class="summary" role="alert" hidden data-send-error data-i18n="sendErr">Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені в Telegram.</p>
+
+            <button class="btn btn--block" type="submit" data-submit data-i18n="submit">Надіслати заявку</button>
+          </form>
+
+          <div class="success" role="status" hidden data-success>
+            <span class="success__icon" aria-hidden="true">✓</span>
+            <h3 tabindex="-1" data-success-title data-i18n="okTitle">Дякую!</h3>
+            <p data-i18n="okText">Відповім протягом години в робочий час (Пн–Пт, 9:00–18:00).</p>
+            <button class="btn btn--outline" type="button" data-again data-i18n="again">Надіслати ще одну заявку</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- ===== Футер ===== -->
   <footer class="footer">
-    <div class="container">© 2026 <span data-i18n="brand">Бухгалтер Тетяна</span></div>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="brand" href="#main" data-i18n="brand">Бухгалтер Тетяна</a>
+        <a class="footer__email" data-contact="email" data-contact-label="email" data-i18n="footerEmail">Email</a>
+      </div>
+      <ul class="footer__docs" role="list">
+        <li><button class="text-link" type="button" data-open-doc="terms" data-i18n="docTerms">Умови надання послуг</button></li>
+        <li><button class="text-link" type="button" data-open-doc="privacy" data-i18n="docPrivacy">Політика конфіденційності</button></li>
+      </ul>
+      <p class="footer__copy">© 2026 <span data-i18n="brand">Бухгалтер Тетяна</span></p>
+    </div>
   </footer>
 
   <!-- ===== Вікно з формою заявки ===== -->
   <dialog class="dialog" id="request-dialog" aria-labelledby="request-title">
-    <div class="dialog__inner">
+    <div class="dialog__inner request" data-request>
       <div class="dialog__head">
         <h2 class="dialog__title" id="request-title" data-i18n="formTitle">Заявка на бухгалтерію</h2>
         <button class="dialog__close" type="button" data-close aria-label="Закрити вікно" data-i18n-aria="close">
@@ -96,10 +463,10 @@
         </button>
       </div>
 
-      <form class="form" id="request-form" novalidate>
-        <p class="form-service" id="service-line" hidden><span data-i18n="serviceLabel">Послуга:</span> <strong id="service-name"></strong></p>
+      <form class="form" novalidate data-form>
+        <p class="form-service" hidden data-service-line><span data-i18n="serviceLabel">Послуга:</span> <strong data-service-name></strong></p>
         <input type="hidden" name="service">
-        <p class="summary" id="summary" role="alert" tabindex="-1"></p>
+        <p class="summary" role="alert" tabindex="-1" data-summary></p>
 
         <div>
           <label class="field__label" for="f-name"><span data-i18n="fName">Ім'я</span> <span class="req" aria-hidden="true">*</span></label>
@@ -150,19 +517,50 @@
             <input id="f-consent" name="consent" type="checkbox" aria-required="true">
             <span><span data-i18n="fConsent">Погоджуюся на обробку персональних даних</span> <span class="req" aria-hidden="true">*</span></span>
           </label>
+          <button class="text-link consent__doc" type="button" data-open-doc="privacy" data-i18n="docPrivacy">Політика конфіденційності</button>
           <p class="error" id="f-consent-error" hidden data-i18n="fConsentErr">Без згоди я не можу прийняти заявку</p>
         </div>
 
-        <p class="summary" id="send-error" role="alert" hidden data-i18n="sendErr">Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені в Telegram.</p>
+        <p class="summary" role="alert" hidden data-send-error data-i18n="sendErr">Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені в Telegram.</p>
 
-        <button class="btn btn--block" type="submit" id="submit" data-i18n="submit">Надіслати заявку</button>
+        <button class="btn btn--block" type="submit" data-submit data-i18n="submit">Надіслати заявку</button>
       </form>
 
-      <div class="success" id="success" role="status" hidden>
+      <div class="success" role="status" hidden data-success>
         <span class="success__icon" aria-hidden="true">✓</span>
-        <h3 tabindex="-1" id="success-title" data-i18n="okTitle">Дякую!</h3>
+        <h3 tabindex="-1" data-success-title data-i18n="okTitle">Дякую!</h3>
         <p data-i18n="okText">Відповім протягом години в робочий час (Пн–Пт, 9:00–18:00).</p>
-        <button class="btn btn--outline" type="button" id="again" data-i18n="again">Надіслати ще одну заявку</button>
+        <button class="btn btn--outline" type="button" data-again data-i18n="again">Надіслати ще одну заявку</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Вікна з документами ===== -->
+  <!-- [ЗАПОВНИТИ] Тексти «Умови надання послуг» і «Політика конфіденційності» (з ПІБ ФОП і РНОКПП, бажано перевірені юристом). -->
+  <dialog class="dialog dialog--doc" id="doc-terms" aria-labelledby="doc-terms-title">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="doc-terms-title" data-i18n="docTerms">Умови надання послуг</h2>
+        <button class="dialog__close" type="button" data-close aria-label="Закрити вікно" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="doc">
+        <p data-i18n="docPending">Текст документа готується і з'явиться тут найближчим часом.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog--doc" id="doc-privacy" aria-labelledby="doc-privacy-title">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="doc-privacy-title" data-i18n="docPrivacy">Політика конфіденційності</h2>
+        <button class="dialog__close" type="button" data-close aria-label="Закрити вікно" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="doc">
+        <p data-i18n="docPending">Текст документа готується і з'явиться тут найближчим часом.</p>
       </div>
     </div>
   </dialog>
@@ -176,7 +574,67 @@
         heroLead: 'Повний аутсорсинг та консультації для малого бізнесу. Фіксована вартість без прихованих платежів та переплат.',
         heroTrust: '32 роки досвіду · 0 штрафів · 7500+ зданих звітів',
         trustTitle: 'Цифри довіри', trust1: 'роки практики з 1994 року', trust2: 'штрафів за помилки в звітності', trust3: 'успішно зданих звітів',
-        trustExtra: 'Вища профільна освіта · Головний бухгалтер'
+        trustExtra: 'Вища профільна освіта · Головний бухгалтер',
+
+        servicesLead: 'Облік веду я сама — та сама людина щомісяця, не call-центр.',
+        s1: 'Супровід ФОП 1, 2 і 3 групи', s1t: 'Щомісячний облік, декларації та нагадування про податки.',
+        s2: 'Здача звітності', s2t: 'Декларації та звіти вчасно — через Електронний кабінет із КЕП.',
+        s3: 'Реєстрація або закриття ФОП', s3t: 'Підберу групу і КВЕДи, підготую документи, проведу закриття.',
+        s4: 'Консультації', s4t: 'Розберу вашу ситуацію і поясню людською, зрозумілою мовою.',
+        s5: 'Кадровий облік і зарплата', s5t: 'Оформлення працівників, зарплата, ЄСВ і звіти за них.',
+        s6: 'Відновлення обліку', s6t: 'Наведу лад у пропущених звітах і сплатах.',
+        s7: 'Супровід під час податкових перевірок', s7t: 'Підготую документи й буду поруч на кожному етапі.',
+        s8: 'Підключення та супровід ПРРО', s8t: 'Підключу програмну касу і стежитиму за звітністю по ній.',
+
+        pricesLead: 'Фіксована вартість без прихованих платежів та переплат.',
+        from: 'від', uah: 'грн', uahMonth: 'грн/міс', uahMonthEmployee: 'грн/міс за кожного працівника',
+        p1: 'Супровід ФОП 1 групи', p2: 'Супровід ФОП 2 групи', p3: 'Супровід ФОП 3 групи', p4: 'Кадровий облік і зарплата',
+        p5: 'ПРРО', p6: 'Консультація', p7: 'Окремий звіт або декларація без супроводу',
+        pricesNote: 'Точна вартість залежить від вашої ситуації. Напишіть мені, і я назву її після короткої розмови.',
+
+        st1: 'Напишіть мені', st1t: 'У будь-який зручний месенджер або через форму на сайті.',
+        st2: 'Знайомство', st2t: 'Я розбираюся у вашій ситуації та пропоную формат роботи й вартість.',
+        st3: 'Договір', st3t: 'Укладаємо договір, ви надаєте доступ до електронного кабінету.',
+        st4: 'Працюю я, а ви — бізнесом', st4t: 'Я веду облік, подаю звіти й нагадую про податки.',
+
+        aboutPhoto: 'Тетяна, головний бухгалтер',
+        aboutLead: 'Я — Тетяна, головний бухгалтер. Практикую з 1994 року. Працюю як зареєстрований ФОП, тож співпраця оформлюється офіційно, за договором. Ваш облік веду я сама — та сама людина щомісяця, не call-центр.',
+        aboutFull1: 'Веду облік ФОП усіх груп: на єдиному податку і на загальній системі, з ПДВ і без, з найманими працівниками і без них. Мої напрями — ресторани, кафе, бари, медицина, торгівля, інтернет-магазини і beauty.',
+        aboutFull2: 'Ваш облік веду я сама — та сама людина щомісяця, не call-центр. Когось іще залучаю лише з вашої згоди, і за його роботу відповідаю я.',
+        aboutFull3: 'Офісу немає, працюю онлайн. Документи приходять через Telegram, e-mail чи хмарну папку; звітність подаю через Електронний кабінет ДПС і підписую кваліфікованим ЕП. Тому працюю з клієнтами з усієї України і з ФОП, які виїхали за кордон.',
+        aboutFull4: 'Працюю в програмах і сервісах, якими користуються мої клієнти: Medoc, BAS, Checkbox. Якщо ви саме обираєте систему, допоможу підключити й налаштувати облік під ваш бізнес.',
+        aboutFull5: 'Ваш КЕП, Електронний кабінет, банк і облікова програма лишаються вашими. Доступи даєте ви — лише ті, що потрібні для роботи, — і змінюєте їх будь-коли. Якщо ми завершимо співпрацю, новому бухгалтерові передаю справи так, щоб він бачив, що подано і що сплачено.',
+        aboutFull6: 'Декларацію чи звіт готую протягом 3–5 робочих днів після отримання документів; термінові — швидше за домовленістю. Про зміни в законодавстві, які стосуються вашого бізнесу, кажу вам сама.',
+        pr1: 'Онлайн по всій Україні', pr1t: 'І з ФОП, які виїхали за кордон. Офісу немає, все дистанційно.',
+        pr2: 'Ваші доступи — тільки ваші', pr2t: 'КЕП, Електронний кабінет, банк і програма лишаються вашими.',
+        pr3: 'Звіт за 3–5 робочих днів', pr3t: 'Після отримання документів. Термінові — швидше, за домовленістю.',
+        pr4: 'Сама стежу за законодавством', pr4t: 'Про зміни, що стосуються вашого бізнесу, повідомлю першою.',
+
+        faqTitle: 'Часті питання',
+        q1: 'А якщо я взагалі нічого не розумію в бухгалтерії, але хочу налагодити свої фінанси як підприємець?',
+        a1: "Вам необов'язково мати базу знань з бухгалтерії. Я все поясню, підкажу і буду поруч, щоб допомогти вирішити фінансові питання. Напишіть мені в будь-який зручний месенджер: ми узгодимо деталі, і я підкажу, який формат роботи вам більше підійде.",
+        q2: 'А якщо бухгалтер допустить помилку?',
+        a2: 'Людський фактор ніхто не відміняв. Мій досвід допомагає мінімізувати ризики та шанс помилки. Але якщо раптом помилка станеться, я вас не покину і буду поруч, поки все не виправлю.',
+        q3: 'Ви поясните людською, зрозумілою мовою про звіти і податки?',
+        a3: 'Так. Я розумію, як підприємцю важливо знати, що відбувається з його фінансами. Тому я детально пояснюю та разом із вами узгоджую всі важливі фінансові питання, щоб ви чітко розуміли, як правильно вести свої фінанси.',
+        q4: 'Що робити у випадку змін у законодавстві?',
+        a4: "Нічого. Я завжди тримаю руку на пульсі й стежу за всіма змінами. Якщо через них потрібно буде щось змінити у вашому процесі роботи, я обов'язково повідомлю вас і допоможу все коректно налаштувати.",
+        q5: "Якщо я маю додаткові запитання, як я можу з вами зв'язатися?",
+        a5: 'Опишіть свою ситуацію і запитання в будь-якому зручному месенджері. Контакти ви знайдете в розділі', a5link: '«Контакти»',
+        q6: 'Що потрібно для початку роботи?',
+        a6: 'Ваше бажання. Усі інші деталі — документи, формат роботи, звітність — я буду отримувати від вас поступово, коли вони знадобляться. Заздалегідь нічого готувати не потрібно. Просто напишіть мені: ми поспілкуємося, я зрозумію ваш запит, ми підберемо зручний формат роботи, і далі я в усьому вас зорієнтую.',
+        q7: 'Скільки коштує бухгалтер для ФОП?',
+        a7: 'Ціна залежить від групи ФОП, наявності ПРРО та найманих працівників. Супровід ФОП 1 групи — від 1000 грн на місяць, 2 групи — від 1500 грн, 3 групи — від 2000 грн. За кожного найманого працівника — від 1000 грн на місяць, ПРРО — від 500 грн. Окремий звіт чи декларація без повного супроводу — від 2000 грн. Точну суму я назву, коли ви опишете свою ситуацію в месенджері.',
+        q8: 'Яку групу ФОП обрати?',
+        a8: 'Усе вирішують ваш вид діяльності, очікуваний дохід, клієнти (звичайні люди чи компанії) і те, чи будуть у вас працівники. Я розбираю вашу діяльність і підбираю групу, на якій ви законно платитимете найменше податків. Якщо ФОП у вас уже є, перевірю, чи підходить вам нинішня група.',
+        q9: 'Чи треба приїжджати до вас особисто?',
+        a9: 'Ні. Ми спілкуємося в месенджерах, а звіти я подаю через Електронний кабінет платника, тому працювати разом можна з будь-якого міста.',
+
+        contactsLead: 'Напишіть у зручний месенджер або залиште заявку — далі я все зорієнтую.',
+        openChat: 'Відкрити чат', writeEmail: 'Написати листа',
+        hoursTitle: 'Графік', hoursValue: 'Пн–Пт, 9:00–18:00',
+        replyTitle: 'Відповідь', replyValue: 'Відповім протягом години в робочий час',
+        footerEmail: 'Email'
       },
       en: {
         title: 'Accountant Tetiana — bookkeeping for sole proprietors, without the routine',
@@ -185,10 +643,70 @@
         heroLead: 'Full outsourcing and consultations for small businesses. A fixed price with no hidden fees or overpayments.',
         heroTrust: '32 years of experience · 0 fines · 7,500+ reports filed',
         trustTitle: 'Trust in numbers', trust1: 'years in practice, since 1994', trust2: 'fines for reporting errors', trust3: 'reports filed successfully',
-        trustExtra: 'Degree in accounting · Chief accountant'
+        trustExtra: 'Degree in accounting · Chief accountant',
+
+        servicesLead: 'I keep your books myself — the same person every month, not a call centre.',
+        s1: 'Support for sole proprietors, groups 1–3', s1t: 'Monthly bookkeeping, tax returns and tax payment reminders.',
+        s2: 'Filing reports', s2t: 'Tax returns and reports on time — via the Electronic Cabinet with a qualified e-signature.',
+        s3: 'Registering or closing a sole proprietorship', s3t: 'I’ll choose the right group and activity codes, prepare the documents and handle the closure.',
+        s4: 'Consultations', s4t: 'I’ll look into your situation and explain it in plain language.',
+        s5: 'HR records and payroll', s5t: 'Hiring paperwork, payroll, social contributions (ESV) and reports for employees.',
+        s6: 'Restoring your books', s6t: 'I’ll sort out missed reports and payments.',
+        s7: 'Support during tax audits', s7t: 'I’ll prepare the documents and be with you at every stage.',
+        s8: 'Setting up and supporting a software cash register (PRRO)', s8t: 'I’ll connect a software cash register and keep track of its reporting.',
+
+        pricesLead: 'A fixed price with no hidden fees or overpayments.',
+        from: 'from', uah: 'UAH', uahMonth: 'UAH/month', uahMonthEmployee: 'UAH/month per employee',
+        p1: 'Support for group 1', p2: 'Support for group 2', p3: 'Support for group 3', p4: 'HR records and payroll',
+        p5: 'Software cash register (PRRO)', p6: 'Consultation', p7: 'A single report or tax return without ongoing support',
+        pricesNote: 'The exact price depends on your situation. Message me and I’ll name it after a short conversation.',
+
+        st1: 'Message me', st1t: 'In any messenger you like, or through the form on this site.',
+        st2: 'Getting to know you', st2t: 'I look into your situation and suggest a way of working and a price.',
+        st3: 'Contract', st3t: 'We sign a contract and you give me access to your electronic cabinet.',
+        st4: 'I work, you run your business', st4t: 'I keep the books, file reports and remind you about taxes.',
+
+        aboutPhoto: 'Tetiana, chief accountant',
+        aboutLead: 'I’m Tetiana, a chief accountant. I’ve been practising since 1994. I work as a registered sole proprietor, so our cooperation is official and under a contract. I keep your books myself — the same person every month, not a call centre.',
+        aboutFull1: 'I keep the books of sole proprietors in every group: on the simplified tax and on the general system, with and without VAT, with and without employees. My fields are restaurants, cafés, bars, medicine, retail, online shops and beauty.',
+        aboutFull2: 'I keep your books myself — the same person every month, not a call centre. I bring someone else in only with your consent, and I’m responsible for their work.',
+        aboutFull3: 'There’s no office; I work online. Documents come via Telegram, email or a cloud folder; I file reports through the tax service’s Electronic Cabinet and sign them with a qualified e-signature. That’s why I work with clients all over Ukraine and with sole proprietors who have moved abroad.',
+        aboutFull4: 'I work in the programs and services my clients use: Medoc, BAS, Checkbox. If you’re choosing a system right now, I’ll help you set up bookkeeping that suits your business.',
+        aboutFull5: 'Your e-signature, Electronic Cabinet, bank and accounting software stay yours. You grant access — only what the work needs — and can change it at any time. If we stop working together, I hand the files over to your new accountant so they can see what was filed and what was paid.',
+        aboutFull6: 'I prepare a tax return or report within 3–5 working days of receiving the documents; urgent ones faster, by agreement. I tell you myself about changes in the law that affect your business.',
+        pr1: 'Online, all over Ukraine', pr1t: 'And with sole proprietors who have moved abroad. No office — everything is remote.',
+        pr2: 'Your access stays yours', pr2t: 'Your e-signature, Electronic Cabinet, bank and software remain yours.',
+        pr3: 'A report in 3–5 working days', pr3t: 'After I receive the documents. Urgent ones faster, by agreement.',
+        pr4: 'I follow the law for you', pr4t: 'I’ll be the first to tell you about changes that affect your business.',
+
+        faqTitle: 'Frequently asked questions',
+        q1: 'What if I know nothing about bookkeeping but want to get my finances in order as a business owner?',
+        a1: 'You don’t need any bookkeeping knowledge. I’ll explain everything, give you advice and be there to help you sort out financial matters. Message me in any messenger you like: we’ll agree on the details, and I’ll suggest the way of working that suits you best.',
+        q2: 'What if the accountant makes a mistake?',
+        a2: 'Nobody is immune to human error. My experience helps keep the risks and the chance of a mistake to a minimum. But if a mistake does happen, I won’t leave you on your own — I’ll be there until everything is fixed.',
+        q3: 'Will you explain reports and taxes in plain language?',
+        a3: 'Yes. I understand how important it is for a business owner to know what is happening with their finances. That’s why I explain things in detail and agree on all important financial matters with you, so you clearly understand how to manage your finances properly.',
+        q4: 'What should I do when the law changes?',
+        a4: 'Nothing. I always keep my finger on the pulse and follow every change. If a change means something in your workflow needs to be adjusted, I’ll let you know and help you set everything up correctly.',
+        q5: 'If I have more questions, how can I contact you?',
+        a5: 'Describe your situation and questions in any messenger you like. You’ll find the contacts in the', a5link: '“Contacts” section',
+        q6: 'What do I need to get started?',
+        a6: 'Just the wish to start. All the other details — documents, the way we work, reporting — I’ll get from you gradually, as they’re needed. You don’t need to prepare anything in advance. Just message me: we’ll talk, I’ll understand what you need, we’ll choose a convenient way of working, and from then on I’ll guide you through everything.',
+        q7: 'How much does an accountant for a sole proprietor cost?',
+        a7: 'The price depends on your group, whether you have a software cash register (PRRO) and employees. Support for group 1 starts at 1,000 UAH a month, group 2 at 1,500 UAH, group 3 at 2,000 UAH. Each employee is from 1,000 UAH a month, a PRRO from 500 UAH. A single report or tax return without full support is from 2,000 UAH. I’ll name the exact amount once you describe your situation in a messenger.',
+        q8: 'Which sole proprietor group should I choose?',
+        a8: 'It all depends on your type of activity, expected income, your clients (individuals or companies) and whether you’ll have employees. I look into your activity and choose the group on which you’ll legally pay the least tax. If you already have a sole proprietorship, I’ll check whether your current group suits you.',
+        q9: 'Do I need to come to see you in person?',
+        a9: 'No. We talk in messengers, and I file reports through the taxpayer’s Electronic Cabinet, so we can work together from any city.',
+
+        contactsLead: 'Message me in any messenger or leave a request — I’ll guide you from there.',
+        openChat: 'Open chat', writeEmail: 'Send an email',
+        hoursTitle: 'Hours', hoursValue: 'Mon–Fri, 9:00–18:00',
+        replyTitle: 'Reply', replyValue: 'I reply within an hour during working hours',
+        footerEmail: 'Email'
       }
     };
   </script>
-  <script src="assets/js/site.js?v=36f7a0b4"></script>
+  <script src="assets/js/site.js?v=af49f576"></script>
 </body>
 </html>
