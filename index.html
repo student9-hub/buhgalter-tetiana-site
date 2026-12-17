@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бухгалтер Тетяна — бухгалтерія для ФОП без рутини</title>
+  <meta name="description" content="Повний аутсорсинг та консультації для ФОП. Фіксована вартість без прихованих платежів. 32 роки досвіду.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="prototype/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти до основного змісту</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="#main" data-i18n="brand">Бухгалтер Тетяна</a>
+
+      <nav class="nav" id="nav" aria-label="Головне меню" data-i18n-aria="navLabel">
+        <ul class="nav__list">
+          <li><a href="services.html" data-i18n="navServices">Послуги</a></li>
+          <li><a href="services.html#prices" data-i18n="navPrices">Ціни</a></li>
+          <li><a href="services.html#steps" data-i18n="navSteps">Як я працюю</a></li>
+          <li><a href="#about" data-i18n="navAbout">Про мене</a></li>
+          <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+          <li><a href="#contacts" data-i18n="navContacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang" role="group" aria-label="Мова" data-i18n-aria="langLabel">
+        <button type="button" data-lang="uk" aria-pressed="true" lang="uk">UA</button>
+        <span class="lang__sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+
+      <button class="burger" type="button" aria-controls="nav" aria-expanded="false" id="burger">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span data-i18n="menu">Меню</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- [ЗАПОВНИТИ] Фото «руки з калькулятором і ноутбуком», від 1920 px, WebP, з комерційною ліцензією.
+           Коли буде файл, замініть цей блок на:
+           <img class="hero__photo" src="img/hero.webp" width="1920" height="1280" alt=""> -->
+      <div class="hero__photo" role="img" aria-label="Руки з калькулятором і ноутбуком" data-i18n-aria="photoAlt">
+        <span class="hero__photo-note" aria-hidden="true" data-i18n="photoNote">Тут буде фото</span>
+      </div>
+
+      <div class="hero__text">
+        <h1 id="hero-title" data-i18n="heroTitle">Поверніть собі 10 годин на тиждень. Бухгалтерія для ФОП без рутини.</h1>
+        <p class="hero__lead" data-i18n="heroLead">Повний аутсорсинг та консультації для малого бізнесу. Фіксована вартість без прихованих платежів та переплат.</p>
+        <div class="hero__actions">
+          <button class="btn" type="button" data-open-request data-i18n="ctaPrimary">Делегувати бухгалтерію</button>
+          <!-- [ЗАПОВНИТИ] Посилання на чат Telegram, наприклад https://t.me/імʼя_користувача -->
+          <a class="btn btn--outline" href="https://t.me/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM8.7 14l9.6-6.1c.5-.3.9-.1.5.2l-8.1 7.4-.3 3.4z"/></svg>
+            <span data-i18n="ctaTelegram">Написати в Telegram</span>
+          </a>
+        </div>
+        <p class="hero__trust" data-i18n="heroTrust">32 роки досвіду · 0 штрафів · 7500+ зданих звітів</p>
+      </div>
+    </section>
+
+    <!-- ===== Цифри довіри ===== -->
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="container">
+        <h2 class="vh" id="trust-title" data-i18n="trustTitle">Цифри довіри</h2>
+        <ul class="trust__list">
+          <li><span class="trust__num">32</span><span class="trust__label" data-i18n="trust1">роки практики з 1994 року</span></li>
+          <li><span class="trust__num">0</span><span class="trust__label" data-i18n="trust2">штрафів за помилки в звітності</span></li>
+          <li><span class="trust__num">7500+</span><span class="trust__label" data-i18n="trust3">успішно зданих звітів</span></li>
+        </ul>
+        <p class="trust__extra" data-i18n="trustExtra">Вища профільна освіта · Головний бухгалтер</p>
+      </div>
+    </section>
+
+    <!-- ===== Розділи меню: поки заглушки ===== -->
+    <section class="stub" id="about"><div class="container"><h2 data-i18n="navAbout">Про мене</h2><p data-i18n="stub">Розділ готується.</p></div></section>
+    <section class="stub" id="faq"><div class="container"><h2 data-i18n="navFaq">FAQ</h2><p data-i18n="stub">Розділ готується.</p></div></section>
+    <section class="stub" id="contacts"><div class="container"><h2 data-i18n="navContacts">Контакти</h2><p data-i18n="stub">Розділ готується.</p></div></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 <span data-i18n="brand">Бухгалтер Тетяна</span></div>
+  </footer>
+
+  <!-- ===== Вікно з формою заявки ===== -->
+  <dialog class="dialog" id="request-dialog" aria-labelledby="request-title">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="request-title" data-i18n="formTitle">Заявка на бухгалтерію</h2>
+        <button class="dialog__close" type="button" data-close aria-label="Закрити вікно" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <form class="form" id="request-form" novalidate>
+        <p class="form-service" id="service-line" hidden><span data-i18n="serviceLabel">Послуга:</span> <strong id="service-name"></strong></p>
+        <input type="hidden" name="service">
+        <p class="summary" id="summary" role="alert" tabindex="-1"></p>
+
+        <div>
+          <label class="field__label" for="f-name"><span data-i18n="fName">Ім'я</span> <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="f-name" name="name" type="text" autocomplete="name" aria-required="true" data-i18n-ph="fNamePh" placeholder="Як до вас звертатися">
+          <p class="error" id="f-name-error" hidden data-i18n="fNameErr">Напишіть, як до вас звертатися</p>
+        </div>
+
+        <div>
+          <label class="field__label" for="f-contact"><span data-i18n="fContact">Контакт: телефон або нікнейм у Telegram</span> <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="f-contact" name="contact" type="text" autocomplete="tel" aria-required="true" placeholder="+380… або @nickname" data-i18n-ph="fContactPh">
+          <p class="error" id="f-contact-error" hidden data-i18n="fContactErr">Вкажіть телефон або нікнейм у Telegram, щоб я могла відповісти</p>
+        </div>
+
+        <fieldset class="chips">
+          <legend class="field__label" data-i18n="fChannel">Зручний спосіб зв'язку</legend>
+          <div class="chips__list">
+            <label class="chip"><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label>
+            <label class="chip"><input type="radio" name="channel" value="Viber"><span>Viber</span></label>
+            <label class="chip"><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
+            <label class="chip"><input type="radio" name="channel" value="Email"><span>Email</span></label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label class="field__label" for="f-group" data-i18n="fGroup">Група ФОП</label>
+          <select class="select" id="f-group" name="group">
+            <option value="" data-i18n="fGroupPh">Оберіть, якщо знаєте</option>
+            <option value="1" data-i18n="fGroup1">1 група</option>
+            <option value="2" data-i18n="fGroup2">2 група</option>
+            <option value="3" data-i18n="fGroup3">3 група</option>
+            <option value="none" data-i18n="fGroupNone">Ще не відкрив(-ла)</option>
+            <option value="llc" data-i18n="fGroupLlc">ТОВ</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field__label" for="f-comment" data-i18n="fComment">Коментар</label>
+          <textarea class="textarea" id="f-comment" name="comment" data-i18n-ph="fCommentPh" placeholder="Коротко про ваш бізнес і запитання"></textarea>
+        </div>
+
+        <div class="trap" aria-hidden="true">
+          <label for="f-website">Не заповнюйте це поле</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="consent">
+          <label for="f-consent">
+            <input id="f-consent" name="consent" type="checkbox" aria-required="true">
+            <span><span data-i18n="fConsent">Погоджуюся на обробку персональних даних</span> <span class="req" aria-hidden="true">*</span></span>
+          </label>
+          <p class="error" id="f-consent-error" hidden data-i18n="fConsentErr">Без згоди я не можу прийняти заявку</p>
+        </div>
+
+        <p class="summary" id="send-error" role="alert" hidden data-i18n="sendErr">Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені в Telegram.</p>
+
+        <button class="btn btn--block" type="submit" id="submit" data-i18n="submit">Надіслати заявку</button>
+      </form>
+
+      <div class="success" id="success" role="status" hidden>
+        <span class="success__icon" aria-hidden="true">✓</span>
+        <h3 tabindex="-1" id="success-title" data-i18n="okTitle">Дякую!</h3>
+        <p data-i18n="okText">Відповім протягом години в робочий час (Пн–Пт, 9:00–18:00).</p>
+        <button class="btn btn--outline" type="button" id="again" data-i18n="again">Надіслати ще одну заявку</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    window.PAGE_I18N = {
+      uk: {
+        title: 'Бухгалтер Тетяна — бухгалтерія для ФОП без рутини',
+        photoAlt: 'Руки з калькулятором і ноутбуком', photoNote: 'Тут буде фото',
+        heroTitle: 'Поверніть собі 10 годин на тиждень. Бухгалтерія для ФОП без рутини.',
+        heroLead: 'Повний аутсорсинг та консультації для малого бізнесу. Фіксована вартість без прихованих платежів та переплат.',
+        heroTrust: '32 роки досвіду · 0 штрафів · 7500+ зданих звітів',
+        trustTitle: 'Цифри довіри', trust1: 'роки практики з 1994 року', trust2: 'штрафів за помилки в звітності', trust3: 'успішно зданих звітів',
+        trustExtra: 'Вища профільна освіта · Головний бухгалтер'
+      },
+      en: {
+        title: 'Accountant Tetiana — bookkeeping for sole proprietors, without the routine',
+        photoAlt: 'Hands with a calculator and a laptop', photoNote: 'Photo coming soon',
+        heroTitle: 'Get 10 hours a week back. Bookkeeping for sole proprietors, without the routine.',
+        heroLead: 'Full outsourcing and consultations for small businesses. A fixed price with no hidden fees or overpayments.',
+        heroTrust: '32 years of experience · 0 fines · 7,500+ reports filed',
+        trustTitle: 'Trust in numbers', trust1: 'years in practice, since 1994', trust2: 'fines for reporting errors', trust3: 'reports filed successfully',
+        trustExtra: 'Degree in accounting · Chief accountant'
+      }
+    };
+  </script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

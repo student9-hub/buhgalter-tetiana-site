@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Послуги й ціни — Бухгалтер Тетяна</title>
+  <meta name="description" content="Бухгалтерський супровід ФОП 1, 2 і 3 групи, звітність, кадри, ПРРО, консультації. Фіксована вартість без прихованих платежів.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    /* Тема до відмалювання, щоб не блимало */
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* ---------- Основа ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-offset); }
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: var(--leading-relaxed);
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    html.is-locked { overflow: hidden; }
+    h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; margin: 0; }
+    p { margin: 0; }
+    a { color: var(--color-accent); text-decoration-thickness: var(--underline-thin); text-underline-offset: var(--underline-offset-sm); }
+    a:hover { text-decoration-thickness: var(--underline-thick); }
+    svg { flex: none; }
+    :focus-visible { outline: var(--border-strong) solid var(--color-focus); outline-offset: var(--focus-offset); border-radius: var(--radius-xs); }
+
+    .vh {
+      position: absolute !important; width: var(--hidden-size); height: var(--hidden-size);
+      margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--pad); }
+
+    .skip-link {
+      position: absolute; left: var(--space-4); top: -100px; z-index: 100;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-accent); color: var(--color-on-accent);
+      font-weight: 600; border-radius: var(--radius-sm); text-decoration: none;
+    }
+    .skip-link:focus { top: var(--space-4); }
+
+    /* ---------- Шапка ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--color-bg);
+      border-bottom: var(--border-thin) solid var(--color-border);
+      transition: background-color 200ms ease;
+    }
+    .site-header__inner {
+      max-width: var(--header-max); margin: 0 auto;
+      min-height: var(--header-h);
+      padding: 0 var(--pad);
+      display: flex; align-items: center; gap: var(--space-5);
+    }
+    .brand {
+      font-family: var(--font-heading); font-weight: 700; font-size: var(--text-lead);
+      color: var(--color-text); text-decoration: none; white-space: nowrap;
+      min-height: var(--control-sm); display: inline-flex; align-items: center;
+    }
+    .brand:hover { text-decoration: none; }
+    .nav { display: flex; gap: var(--space-2); margin-left: auto; }
+    .nav a {
+      min-height: var(--control-sm); display: inline-flex; align-items: center;
+      padding: 0 var(--space-3);
+      color: var(--color-text); font-size: var(--text-ui); line-height: var(--leading-normal);
+      text-decoration: none;
+    }
+    .nav a:hover { text-decoration: underline; text-decoration-thickness: var(--underline-thick); text-underline-offset: var(--underline-offset-lg); }
+
+    /* Перемикач теми */
+    .theme-switch {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      min-height: var(--control-sm); padding: 0 var(--space-2);
+      background: none; border: 0; color: var(--color-text);
+      font: inherit; font-size: var(--text-ui); line-height: var(--leading-normal);
+      cursor: pointer;
+    }
+    .theme-switch__track {
+      position: relative; width: var(--switch-w); height: var(--switch-h);
+      border: var(--border-control) solid var(--color-border-strong);
+      border-radius: var(--switch-h);
+      background: var(--color-bg);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .theme-switch__knob {
+      position: absolute; top: 50%; left: var(--space-half);
+      width: var(--switch-knob); height: var(--switch-knob);
+      border-radius: 50%; background: var(--color-border-strong);
+      transform: translateY(-50%);
+      transition: left 150ms ease, background-color 150ms ease;
+    }
+    .theme-switch[aria-checked="true"] .theme-switch__track { background: var(--color-accent); border-color: var(--color-accent); }
+    .theme-switch[aria-checked="true"] .theme-switch__knob {
+      left: calc(100% - var(--switch-knob) - var(--space-half));
+      background: var(--color-on-accent);
+    }
+
+    /* ---------- Секції ---------- */
+    .section { padding: var(--sec) 0; }
+    .section--strip { background: var(--color-surface); transition: background-color 200ms ease; }
+    .section__head { max-width: var(--measure); margin-bottom: var(--space-7); }
+    .section__title { font-size: var(--text-h2); line-height: var(--leading-tight); }
+
+    /* ---------- Картки послуг ---------- */
+    .services {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5);
+    }
+    .service-card {
+      display: flex; flex-direction: column; gap: var(--space-4);
+      height: 100%;
+      padding: var(--space-6) var(--space-5);
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      transition: background-color 200ms ease;
+    }
+    .icon-box {
+      flex: none;
+      width: var(--control-md); height: var(--control-md);
+      display: grid; place-items: center;
+      border-radius: var(--radius-md);
+      background: var(--color-bg);
+      color: var(--color-accent);
+    }
+    .icon-box svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .service-card__title { font-size: var(--text-lead); line-height: var(--leading-snug); }
+    .service-card__text { color: var(--color-text-muted); font-size: var(--text-ui); }
+
+    /* ---------- Ціни ---------- */
+    .prices {
+      list-style: none; margin: 0; padding: 0;
+      background: var(--color-bg);
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .price-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--price-col) var(--action-col);
+      align-items: center; gap: var(--space-4);
+      padding: var(--space-4) var(--space-5);
+    }
+    .price-row + .price-row { border-top: var(--border-thin) solid var(--color-border); }
+    .price-row__name { font-size: var(--text-body); line-height: var(--leading-snug); }
+    .price-row__price {
+      font-family: var(--font-heading); font-weight: 600;
+      font-size: var(--text-h3); line-height: var(--leading-snug);
+    }
+    .price-row__unit { font-family: var(--font-body); font-weight: 400; font-size: var(--text-ui); color: var(--color-text-muted); }
+    .price-row .btn { justify-self: end; }
+    .prices-note { max-width: var(--measure); margin-top: var(--space-5); color: var(--color-text-muted); font-size: var(--text-ui); }
+
+    /* ---------- Кнопки ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: var(--control-lg); padding: 0 28px;
+      border: var(--border-control) solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      background: var(--color-accent); color: var(--color-on-accent);
+      font: inherit; font-size: var(--text-button); font-weight: 600; line-height: var(--leading-normal);
+      text-align: center; text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+    .btn:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+    .btn:active { background: var(--color-accent-pressed); border-color: var(--color-accent-pressed); transform: translateY(var(--press-shift)); }
+    .btn:disabled, .btn[aria-disabled="true"] {
+      background: var(--color-disabled); border-color: var(--color-disabled);
+      color: var(--color-text-muted); cursor: not-allowed; transform: none;
+    }
+    .btn--sm { min-height: var(--control-sm); padding: 0 var(--space-4); font-size: var(--text-ui); }
+    .btn--outline { background: transparent; color: var(--color-accent); }
+    .btn--outline:hover { background: var(--color-accent-subtle); color: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+    .btn--outline:active { background: var(--color-accent-subtle-pressed); color: var(--color-accent-pressed); border-color: var(--color-accent-pressed); }
+    .btn--block { width: 100%; }
+
+    .text-link {
+      display: inline-flex; align-items: center; min-height: var(--control-sm);
+      padding: 0; background: none; border: 0; cursor: pointer;
+      color: var(--color-accent); font: inherit; font-size: var(--text-ui);
+      text-decoration: underline; text-decoration-thickness: var(--underline-thin); text-underline-offset: var(--underline-offset-sm);
+    }
+    .text-link:hover { color: var(--color-accent-hover); text-decoration-thickness: var(--underline-thick); }
+
+    /* ---------- Вікна ---------- */
+    .dialog {
+      width: min(var(--dialog-w), calc(100% - 2 * var(--page-margin-sm)));
+      max-height: calc(100dvh - 2 * var(--space-5));
+      padding: 0; border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg); color: var(--color-text);
+      box-shadow: var(--shadow-dialog);
+      overflow: auto; overscroll-behavior: contain;
+    }
+    .dialog::backdrop { background: var(--color-overlay); }
+    .dialog__inner { padding: var(--space-7); }
+    .dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+    .dialog__title { font-size: var(--text-h2-sm); line-height: var(--leading-snug); }
+    .dialog__close {
+      flex: none; width: var(--control-sm); height: var(--control-sm);
+      margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0 0;
+      display: grid; place-items: center;
+      background: none; border: 0; border-radius: var(--radius-sm);
+      color: var(--color-text); cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+    .dialog__close:hover { background: var(--color-accent-subtle); }
+    .dialog__close svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+    .dialog__body p + p { margin-top: var(--space-4); }
+
+    /* ---------- Форма ---------- */
+    .form { display: grid; gap: var(--space-5); }
+    .form-service {
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-surface); border-radius: var(--radius-sm);
+      font-size: var(--text-ui);
+    }
+    .form-summary {
+      display: flex; gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border: var(--border-control) solid var(--color-error);
+      border-radius: var(--radius-sm);
+      color: var(--color-error); font-size: var(--text-ui); font-weight: 500;
+    }
+    .form-summary:empty { display: none; }
+    .field { display: grid; gap: var(--space-2); }
+    .field__label { font-size: var(--text-ui); font-weight: 500; line-height: var(--leading-normal); }
+    .field__req { color: var(--color-error); }
+    .input, .select select, .textarea {
+      width: 100%; min-height: var(--control-lg);
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-bg); color: var(--color-text);
+      border: var(--border-control) solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      font: inherit; font-size: var(--text-ui); line-height: var(--leading-normal);
+      transition: border-color 150ms ease;
+    }
+    .textarea { min-height: var(--textarea-h); resize: vertical; }
+    .input::placeholder, .textarea::placeholder { color: var(--color-text-muted); opacity: 1; }
+    .input:hover, .select select:hover, .textarea:hover { border-color: var(--color-text); }
+    .input:focus-visible, .select select:focus-visible, .textarea:focus-visible { border-radius: var(--radius-sm); }
+    .input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--color-error); }
+    .select { position: relative; }
+    .select select { appearance: none; padding-right: var(--space-7); cursor: pointer; }
+    .select select:invalid { color: var(--color-text-muted); }
+    .select svg {
+      position: absolute; right: var(--space-4); top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; pointer-events: none;
+      fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .field__error {
+      display: flex; align-items: flex-start; gap: var(--space-2);
+      color: var(--color-error); font-size: var(--text-label); line-height: var(--leading-normal);
+    }
+    .field__error[hidden] { display: none; }
+    .field__error svg, .form-summary svg {
+      width: 20px; height: 20px; margin-top: var(--space-half);
+      fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* Чипи «Спосіб зв'язку» */
+    .chips { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .chips legend { padding: 0; margin-bottom: var(--space-2); }
+    .chips__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .chip { position: relative; }
+    .chip input { position: absolute; opacity: 0; width: var(--hidden-size); height: var(--hidden-size); }
+    .chip__box {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      min-height: var(--control-sm); padding: 0 var(--space-4);
+      border: var(--border-control) solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-ui); cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .chip__box svg { display: none; width: var(--checkmark-w); height: var(--checkmark-h); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .chip__box:hover { border-color: var(--color-text); }
+    .chip input:checked + .chip__box { background: var(--color-accent-subtle); border-color: var(--color-accent); font-weight: 600; }
+    .chip input:checked + .chip__box svg { display: block; color: var(--color-accent); }
+    .chip input:focus-visible + .chip__box { outline: var(--border-strong) solid var(--color-focus); outline-offset: var(--focus-offset); }
+    .chip input:active + .chip__box { transform: translateY(var(--press-shift)); }
+
+    /* Згода */
+    .consent { display: grid; gap: var(--space-1); }
+    .consent__label { display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--control-sm); padding-top: 10px; cursor: pointer; font-size: var(--text-ui); line-height: var(--leading-normal); }
+    .consent__label input { position: absolute; opacity: 0; width: var(--hidden-size); height: var(--hidden-size); }
+    .checkbox {
+      flex: none; width: var(--check-size); height: var(--check-size);
+      display: grid; place-items: center;
+      border: var(--border-control) solid var(--color-border-strong);
+      border-radius: var(--radius-xs);
+      background: var(--color-bg);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .checkbox svg { width: var(--checkmark-w); height: var(--checkmark-h); fill: none; stroke: var(--color-on-accent); stroke-width: var(--border-strong); stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+    .consent__label:hover .checkbox { border-color: var(--color-text); }
+    .consent__label input:checked + .checkbox { background: var(--color-accent); border-color: var(--color-accent); }
+    .consent__label input:checked + .checkbox svg { visibility: visible; }
+    .consent__label input:focus-visible + .checkbox { outline: var(--border-strong) solid var(--color-focus); outline-offset: var(--focus-offset); }
+    .consent__label input[aria-invalid="true"] + .checkbox { border-color: var(--color-error); }
+    .consent .text-link { margin-left: calc(var(--check-size) + var(--space-3)); }
+
+    .trap { position: absolute; left: -9999px; width: var(--hidden-size); height: var(--hidden-size); overflow: hidden; }
+
+    /* Успіх */
+    .success { display: grid; justify-items: center; gap: var(--space-4); padding: var(--space-6) 0; text-align: center; }
+    .success[hidden] { display: none; }
+    .success__icon {
+      width: var(--icon-box); height: var(--icon-box); border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--color-surface); color: var(--color-success);
+    }
+    .success__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: var(--border-strong); stroke-linecap: round; stroke-linejoin: round; }
+    .success__title { font-size: var(--text-h3-lg); line-height: var(--leading-snug); }
+    .success__text { color: var(--color-text-muted); font-size: var(--text-ui); max-width: 40ch; }
+    .send-error { color: var(--color-error); font-size: var(--text-ui); }
+    .send-error[hidden] { display: none; }
+
+    /* ---------- Адаптивність ---------- */
+    @media (max-width: 1023px) {
+      .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section__title { font-size: var(--text-h1-sm); }
+      .price-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "name price" "action action";
+        row-gap: var(--space-3);
+      }
+      .price-row__name { grid-area: name; }
+      .price-row__price { grid-area: price; text-align: right; }
+      .price-row .btn { grid-area: action; justify-self: start; }
+    }
+    @media (max-width: 767px) {
+      body { font-size: var(--text-ui); }
+      .site-header__inner { min-height: var(--header-h-sm); gap: var(--space-3); }
+      .nav { display: none; }
+      .theme-switch { margin-left: auto; }
+      .section__head { margin-bottom: var(--space-6); }
+      .section__title { font-size: var(--text-h2-sm); }
+      .services { grid-template-columns: 1fr; gap: var(--space-4); }
+      .service-card { padding: var(--space-5); flex-direction: row; align-items: flex-start; }
+      .service-card__body { display: grid; gap: var(--space-2); }
+      .service-card__title { font-size: var(--text-body); }
+      .price-row { grid-template-columns: 1fr; grid-template-areas: "name" "price" "action"; row-gap: var(--space-2); padding: var(--space-4); }
+      .price-row__price { text-align: left; font-size: var(--text-lead); }
+      .price-row .btn { justify-self: stretch; margin-top: var(--space-2); }
+      .dialog__inner { padding: var(--space-6) var(--space-5); }
+    }
+    @media (max-width: 400px) {
+      .site-header__inner { padding: 0 var(--space-3); }
+      .brand { font-size: var(--text-button); }
+    }
+    @media (min-width: 768px) {
+      .service-card__body { display: grid; gap: var(--space-2); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .btn:active, .chip input:active + .chip__box { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#main">Бухгалтер Тетяна</a>
+      <nav class="nav" aria-label="Головне меню">
+        <a href="#services">Послуги</a>
+        <a href="#prices">Ціни</a>
+      </nav>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" id="theme-switch">
+        <span class="theme-switch__track" aria-hidden="true"><span class="theme-switch__knob"></span></span>
+        Темна тема
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ===== Послуги ===== -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="services-title">Послуги</h2>
+        </div>
+
+        <ul class="services" role="list">
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+              </span>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Супровід ФОП 1, 2 і 3 групи</h3>
+                <p class="service-card__text">Щомісячний облік, декларації та нагадування про податки.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>
+              </span>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Здача звітності</h3>
+                <p class="service-card__text">Декларації та звіти вчасно — через Електронний кабінет із КЕП.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/></svg>
+              </span>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Реєстрація або закриття ФОП</h3>
+                <p class="service-card__text">Підберу групу і КВЕДи, підготую документи, проведу закриття.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 10h6M9 13.5h4"/></svg>
+              </span>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Консультації</h3>
+                <p class="service-card__text">Розберу вашу ситуацію і поясню людською, зрозумілою мовою.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 15.3c1.4.8 2.5 2.4 3 4.7"/></svg>
+              </span>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Кадровий облік і зарплата</h3>
+                <p class="service-card__text">Оформлення працівників, зарплата, ЄСВ і звіти за них.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/><path d="M12 8v4l3 2"/></svg>
+              </span>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Відновлення обліку</h3>
+                <p class="service-card__text">Наведу лад у пропущених звітах і сплатах.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Супровід під час податкових перевірок</h3>
+                <p class="service-card__text">Підготую документи й буду поруч на кожному етапі.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+              </span>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Підключення та супровід ПРРО</h3>
+                <p class="service-card__text">Підключу програмну касу і стежитиму за звітністю по ній.</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Ціни ===== -->
+    <section class="section section--strip" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="prices-title">Ціни</h2>
+        </div>
+
+        <ul class="prices" role="list">
+          <li class="price-row">
+            <span class="price-row__name">Супровід ФОП 1 групи</span>
+            <span class="price-row__price">від 1000 <span class="price-row__unit">грн/міс</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="Супровід ФОП 1 групи">Залишити заявку<span class="vh">: Супровід ФОП 1 групи</span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name">Супровід ФОП 2 групи</span>
+            <span class="price-row__price">від 1500 <span class="price-row__unit">грн/міс</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="Супровід ФОП 2 групи">Залишити заявку<span class="vh">: Супровід ФОП 2 групи</span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name">Супровід ФОП 3 групи</span>
+            <span class="price-row__price">від 2000 <span class="price-row__unit">грн/міс</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="Супровід ФОП 3 групи">Залишити заявку<span class="vh">: Супровід ФОП 3 групи</span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name">Кадровий облік і зарплата</span>
+            <span class="price-row__price">від 1000 <span class="price-row__unit">грн/міс за кожного працівника</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="Кадровий облік і зарплата">Залишити заявку<span class="vh">: Кадровий облік і зарплата</span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name">ПРРО</span>
+            <span class="price-row__price">від 500 <span class="price-row__unit">грн</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="ПРРО">Залишити заявку<span class="vh">: ПРРО</span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name">Консультація</span>
+            <span class="price-row__price">від 1500 <span class="price-row__unit">грн</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="Консультація">Залишити заявку<span class="vh">: Консультація</span></button>
+          </li>
+          <li class="price-row">
+            <span class="price-row__name">Окремий звіт або декларація без супроводу</span>
+            <span class="price-row__price">від 2000 <span class="price-row__unit">грн</span></span>
+            <button class="btn btn--sm btn--outline" type="button" data-open-request data-service="Окремий звіт або декларація без супроводу">Залишити заявку<span class="vh">: Окремий звіт або декларація без супроводу</span></button>
+          </li>
+        </ul>
+        <p class="prices-note">Точна вартість залежить від вашої ситуації. Напишіть мені, і я назву її після короткої розмови.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Вікно: форма заявки ===== -->
+  <dialog class="dialog" id="request-dialog" aria-labelledby="request-title">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="request-title">Заявка на бухгалтерію</h2>
+        <button class="dialog__close" type="button" data-close aria-label="Закрити вікно">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <form class="form" id="dlg-form" novalidate>
+        <p class="form-service" id="dlg-service-line" hidden>Послуга: <strong id="dlg-service-name"></strong></p>
+        <input type="hidden" name="service" id="dlg-service">
+
+        <div class="form-summary" id="dlg-summary" role="alert" tabindex="-1"></div>
+
+        <div class="field">
+          <label class="field__label" for="dlg-name">Ім'я <span class="field__req" aria-hidden="true">*</span></label>
+          <input class="input" id="dlg-name" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" aria-required="true">
+          <p class="field__error" id="dlg-name-error" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+            Напишіть, як до вас звертатися
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="dlg-contact">Контакт: телефон або нікнейм у Telegram <span class="field__req" aria-hidden="true">*</span></label>
+          <input class="input" id="dlg-contact" name="contact" type="text" autocomplete="tel" placeholder="+380… або @nickname" aria-required="true">
+          <p class="field__error" id="dlg-contact-error" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+            Вкажіть телефон або нікнейм у Telegram, щоб я могла відповісти
+          </p>
+        </div>
+
+        <fieldset class="chips">
+          <legend class="field__label">Зручний спосіб зв'язку</legend>
+          <div class="chips__list">
+            <label class="chip"><input type="radio" name="channel" value="Telegram" checked><span class="chip__box"><svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 3.5 4.5 6 11 1"/></svg>Telegram</span></label>
+            <label class="chip"><input type="radio" name="channel" value="Viber"><span class="chip__box"><svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 3.5 4.5 6 11 1"/></svg>Viber</span></label>
+            <label class="chip"><input type="radio" name="channel" value="WhatsApp"><span class="chip__box"><svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 3.5 4.5 6 11 1"/></svg>WhatsApp</span></label>
+            <label class="chip"><input type="radio" name="channel" value="Email"><span class="chip__box"><svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 3.5 4.5 6 11 1"/></svg>Email</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="dlg-group">Група ФОП</label>
+          <span class="select">
+            <select id="dlg-group" name="group">
+              <option value="">Оберіть, якщо знаєте</option>
+              <option>1 група</option>
+              <option>2 група</option>
+              <option>3 група</option>
+              <option>Ще не відкрив(-ла)</option>
+              <option>ТОВ</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="dlg-comment">Коментар</label>
+          <textarea class="textarea" id="dlg-comment" name="comment" placeholder="Коротко про ваш бізнес і запитання"></textarea>
+        </div>
+
+        <div class="trap" aria-hidden="true">
+          <label for="dlg-website">Не заповнюйте це поле</label>
+          <input id="dlg-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="consent">
+          <label class="consent__label" for="dlg-consent">
+            <input id="dlg-consent" name="consent" type="checkbox" aria-required="true">
+            <span class="checkbox" aria-hidden="true"><svg viewBox="0 0 12 7"><path d="M1 3.5 4.5 6 11 1"/></svg></span>
+            <span>Погоджуюся на обробку персональних даних <span class="field__req" aria-hidden="true">*</span></span>
+          </label>
+          <button class="text-link" type="button" data-open-dialog="policy-dialog">Політика конфіденційності</button>
+          <p class="field__error" id="dlg-consent-error" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+            Без згоди я не можу прийняти заявку
+          </p>
+        </div>
+
+        <p class="send-error" id="dlg-send-error" role="alert" hidden>Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені в Telegram.</p>
+
+        <button class="btn btn--block" type="submit" id="dlg-submit">Надіслати заявку</button>
+      </form>
+
+      <div class="success" id="dlg-success" role="status" hidden>
+        <span class="success__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+        <h3 class="success__title" tabindex="-1" id="dlg-success-title">Дякую!</h3>
+        <p class="success__text">Відповім протягом години в робочий час (Пн–Пт, 9:00–18:00).</p>
+        <button class="btn btn--outline" type="button" id="dlg-again">Надіслати ще одну заявку</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Вікно: політика конфіденційності ===== -->
+  <dialog class="dialog" id="policy-dialog" aria-labelledby="policy-title">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="policy-title">Політика конфіденційності</h2>
+        <button class="dialog__close" type="button" data-close aria-label="Закрити вікно">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="dialog__body">
+        <!-- [ЗАПОВНИТИ] Текст політики від замовниці (ТЗ, розд. 13) -->
+        <p>Текст політики конфіденційності буде додано перед запуском сайту.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+  (function () {
+    var root = document.documentElement;
+
+    /* ---------- Тема ---------- */
+    var sw = document.getElementById('theme-switch');
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function currentTheme() { return root.dataset.theme || (mq.matches ? 'dark' : 'light'); }
+    function syncSwitch() { sw.setAttribute('aria-checked', currentTheme() === 'dark' ? 'true' : 'false'); }
+    sw.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncSwitch();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', syncSwitch);
+    syncSwitch();
+
+    /* ---------- Вікна ---------- */
+    var openers = new WeakMap();
+    function openDialog(dlg, opener) {
+      openers.set(dlg, opener || document.activeElement);
+      dlg.showModal();
+      root.classList.add('is-locked');
+      var close = dlg.querySelector('[data-close]');
+      if (close) close.focus();
+    }
+    document.querySelectorAll('dialog').forEach(function (dlg) {
+      dlg.addEventListener('close', function () {
+        if (!document.querySelector('dialog[open]')) root.classList.remove('is-locked');
+        var op = openers.get(dlg);
+        if (op && document.contains(op)) op.focus();
+      });
+      // Клік поза вікном (по підкладці)
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.querySelectorAll('[data-close]').forEach(function (b) {
+        b.addEventListener('click', function () { dlg.close(); });
+      });
+    });
+    document.querySelectorAll('[data-open-dialog]').forEach(function (b) {
+      b.addEventListener('click', function () { openDialog(document.getElementById(b.dataset.openDialog), b); });
+    });
+
+    /* ---------- Форма заявки ---------- */
+    var reqDialog = document.getElementById('request-dialog');
+    var form = document.getElementById('dlg-form');
+    var summary = document.getElementById('dlg-summary');
+    var submit = document.getElementById('dlg-submit');
+    var sendError = document.getElementById('dlg-send-error');
+    var success = document.getElementById('dlg-success');
+    var serviceLine = document.getElementById('dlg-service-line');
+
+    var rules = [
+      { el: form.elements.name,    err: 'dlg-name-error',    word: "ім'я",                   ok: function (el) { return el.value.trim() !== ''; } },
+      { el: form.elements.contact, err: 'dlg-contact-error', word: 'контакт',                ok: function (el) { return el.value.trim() !== ''; } },
+      { el: form.elements.consent, err: 'dlg-consent-error', word: 'згоду на обробку даних', ok: function (el) { return el.checked; } }
+    ];
+
+    function setError(rule, on) {
+      var msg = document.getElementById(rule.err);
+      msg.hidden = !on;
+      if (on) { rule.el.setAttribute('aria-invalid', 'true'); rule.el.setAttribute('aria-describedby', rule.err); }
+      else { rule.el.removeAttribute('aria-invalid'); rule.el.removeAttribute('aria-describedby'); }
+    }
+    function fieldsWord(n) { return n === 1 ? 'поле' : 'поля'; } // n ≤ 3
+
+    function resetForm() {
+      form.reset();
+      rules.forEach(function (r) { setError(r, false); });
+      summary.textContent = '';
+      sendError.hidden = true;
+      submit.disabled = false;
+      submit.textContent = 'Надіслати заявку';
+      form.hidden = false;
+      success.hidden = true;
+    }
+    function setService(name) {
+      form.elements.service.value = name;
+      document.getElementById('dlg-service-name').textContent = name;
+      serviceLine.hidden = !name;
+    }
+
+    document.querySelectorAll('[data-open-request]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        resetForm();
+        setService(b.dataset.service || '');
+        openDialog(reqDialog, b);
+      });
+    });
+
+    // Тимчасова відправка для прототипу. У WordPress — fetch на REST-маршрут теми (Telegram + email).
+    function send(data) {
+      return new Promise(function (resolve) { setTimeout(resolve, 800); });
+    }
+
+    function showSuccess() {
+      form.hidden = true;
+      success.hidden = false;
+      document.getElementById('dlg-success-title').focus();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendError.hidden = true;
+
+      // Пастка для ботів: заповнена — мовчки відкидаємо
+      if (form.elements.website.value) { showSuccess(); return; }
+
+      var bad = rules.filter(function (r) { var invalid = !r.ok(r.el); setError(r, invalid); return invalid; });
+      if (bad.length) {
+        summary.textContent = 'Заявку не надіслано: заповніть ' + bad.length + ' ' + fieldsWord(bad.length) + ' — ' +
+          bad.map(function (r) { return r.word; }).join(', ') + '.';
+        bad[0].el.focus();
+        return;
+      }
+      summary.textContent = '';
+
+      submit.disabled = true;
+      submit.textContent = 'Надсилаю…';
+      send(new FormData(form)).then(showSuccess, function () {
+        sendError.hidden = false;
+      }).then(function () {
+        submit.disabled = false;
+        submit.textContent = 'Надіслати заявку';
+      });
+    });
+
+    document.getElementById('dlg-again').addEventListener('click', function () {
+      var service = form.elements.service.value;
+      resetForm();
+      setService(service);
+      form.elements.name.focus();
+    });
+  })();
+  </script>
+</body>
+</html>

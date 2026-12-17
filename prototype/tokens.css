@@ -1,0 +1,166 @@
+/* Токени дизайн-системи «Бухгалтер Тетяна» — з tokens.csv.
+   Світла тема — :root; темна — [data-theme="dark"] або системна, якщо вибір не зроблено. */
+
+:root {
+  --color-bg: #FFFFFF;
+  --color-surface: #EAF6F0;
+  --color-surface-raised: #FFFFFF;
+  --color-text: #2B2F33;
+  --color-text-muted: #5B6470;
+  --color-accent: #0F7B5F;
+  --color-accent-hover: #0B6650;
+  --color-accent-pressed: #085241;
+  --color-on-accent: #FFFFFF;
+  --color-accent-subtle: #EAF6F0;
+  --color-accent-subtle-pressed: #D9EFE5;
+  --color-border: #D3E3DA;
+  --color-border-strong: #7D8A84;
+  --color-focus: #0F7B5F;
+  --color-success: #276437;
+  --color-error: #B3261E;
+  --color-disabled: #D3E3DA;
+  --color-overlay: rgba(17, 22, 20, 0.56);
+  --shadow-dialog: 0 16px 48px rgba(43, 47, 51, 0.16);
+  --shadow-bar: 0 -8px 24px rgba(0, 0, 0, 0.08);
+  --photo-filter: none;
+
+  --font-heading: Manrope, Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-caption: 0.875rem;
+  --text-label: 0.9375rem;
+  --text-ui: 1rem;
+  --text-button: 1.0625rem;
+  --text-body: 1.125rem;
+  --text-lead: 1.25rem;
+  --text-h3: 1.375rem;
+  --text-h3-lg: 1.5rem;
+  --text-h2-sm: 1.75rem;
+  --text-h1-sm: 2.125rem;
+  --text-num-sm: 2.25rem;
+  --text-h2: 2.5rem;
+  --text-step: 3rem;
+  --text-h1: 3.25rem;
+  --text-num: 3.5rem;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --page-margin-sm: 20px;
+  --page-margin-md: 40px;
+  --page-margin-lg: 64px;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --border-thin: 1px;
+  --border-control: 1.5px;
+  --border-strong: 2px;
+  --focus-offset: 2px;
+  --underline-thin: 1px;
+  --underline-thick: 2px;
+  --underline-offset-sm: 4px;
+  --underline-offset-lg: 6px;
+  --press-shift: 1px;
+
+  --control-sm: 44px;
+  --control-md: 48px;
+  --control-lg: 52px;
+  --check-size: 24px;
+  --switch-w: 34px;
+  --switch-h: 20px;
+  --switch-knob: 13px;
+  --icon-box: 48px;
+  --header-h: 72px;
+  --header-h-sm: 64px;
+  --header-offset: 88px;
+  --textarea-h: 96px;
+  --measure: 640px;
+  --dialog-w: 600px;
+  --content-md: 880px;
+  --container: 1328px;
+  --header-max: 1440px;
+  --price-col: 380px;
+  --action-col: 190px;
+  --checkmark-w: 12px;
+  --checkmark-h: 7px;
+  --hidden-size: 1px;
+
+  --pad: var(--page-margin-lg);
+  --sec: var(--space-10);
+}
+
+[data-theme="dark"] {
+  --color-bg: #111614;
+  --color-surface: #18211D;
+  --color-surface-raised: #111614;
+  --color-text: #E6EBE8;
+  --color-text-muted: #9FAAA5;
+  --color-accent: #4DC59B;
+  --color-accent-hover: #72D4B1;
+  --color-accent-pressed: #3AAE86;
+  --color-on-accent: #0B1A14;
+  --color-accent-subtle: #1E2C26;
+  --color-accent-subtle-pressed: #18211D;
+  --color-border: #2A3832;
+  --color-border-strong: #6B7A73;
+  --color-focus: #72D4B1;
+  --color-success: #8ED6A0;
+  --color-error: #F2B8B5;
+  --color-disabled: #2A3832;
+  --color-overlay: rgba(17, 22, 20, 0.72);
+  --shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-bar: 0 -8px 24px rgba(0, 0, 0, 0.4);
+  --photo-filter: saturate(.8) brightness(.82);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #111614;
+    --color-surface: #18211D;
+    --color-surface-raised: #111614;
+    --color-text: #E6EBE8;
+    --color-text-muted: #9FAAA5;
+    --color-accent: #4DC59B;
+    --color-accent-hover: #72D4B1;
+    --color-accent-pressed: #3AAE86;
+    --color-on-accent: #0B1A14;
+    --color-accent-subtle: #1E2C26;
+    --color-accent-subtle-pressed: #18211D;
+    --color-border: #2A3832;
+    --color-border-strong: #6B7A73;
+    --color-focus: #72D4B1;
+    --color-success: #8ED6A0;
+    --color-error: #F2B8B5;
+    --color-disabled: #2A3832;
+    --color-overlay: rgba(17, 22, 20, 0.72);
+    --shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --shadow-bar: 0 -8px 24px rgba(0, 0, 0, 0.4);
+    --photo-filter: saturate(.8) brightness(.82);
+  }
+}
+
+@media (max-width: 1023px) {
+  :root { --pad: var(--page-margin-md); --sec: var(--space-9); }
+}
+
+@media (max-width: 767px) {
+  :root { --pad: var(--page-margin-sm); --sec: var(--space-8); }
+}

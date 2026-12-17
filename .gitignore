@@ -1,0 +1,51 @@
+# ── Робочі документи: для роботи сайту не потрібні ──
+# ТЗ, специфікація, план і нотатки для наступної сесії
+ТЗ лендінг Бухгалтер Тетяна v2.1.docx
+Design handoff Buhgalter Tetiana.md
+plan.md
+handoff.md
+# Джерело токенів; на сайті вони вже є в prototype/tokens.css
+tokens.csv
+# Порожній тестовий файл
+articles/test.md
+
+# ── Локальні інструменти розробки: для роботи сайту не потрібні ──
+# Налаштування Claude Code і локальний сервер для перегляду (launch.json, serve.ps1)
+.claude/
+
+# Будь-які документи Office (чернетки ТЗ, договори, юридичні тексти з ПІБ і РНОКПП)
+*.docx
+*.doc
+*.xlsx
+*.pdf
+~$*
+
+# ── Секрети: ніколи не комітити ──
+.env
+.env.*
+!.env.example
+wp-config.php
+*.pem
+*.key
+secrets/
+# Токен Telegram-бота і chat_id, якщо їх зберігатимуть у файлі
+*telegram*token*
+*credentials*
+
+# ── Дані клієнтів і резервні копії ──
+# Експорт заявок з іменами й телефонами, дампи бази, копії UpdraftPlus
+*.sql
+*.sql.gz
+*.csv
+backups/
+wp-content/updraft/
+wp-content/uploads/
+
+# ── Службові файли системи й редакторів ──
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log
+node_modules/
