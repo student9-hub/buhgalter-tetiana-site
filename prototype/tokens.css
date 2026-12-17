@@ -92,6 +92,10 @@
   --header-h-sm: 64px;
   --header-offset: 88px;
   --textarea-h: 96px;
+  --hero-min: 620px;
+  --hero-photo-md: 360px;
+  --hero-photo-sm: 112px;
+  --hero-text: 720px;
   --measure: 640px;
   --dialog-w: 600px;
   --content-md: 880px;
